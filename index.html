@@ -451,7 +451,7 @@ footer{padding:28px max(4vw,16px);text-align:center;color:var(--ice2);font-size:
   </div>
 </section>
 </main>
-<footer>Com amor, para Carolina — Luperce, Dom João Batista, Vitor, Davi e Théo · 1º de dezembro de 2026</footer>
+<footer><button class="btn solid" id="share" type="button">Enviar o presente</button><p id="shared" class="small" style="margin:10px 0 0;min-height:1.4em" aria-live="polite"></p><p style="margin:6px 0 0">Com amor, para Carolina — Luperce, Dom João Batista, Vitor, Davi e Théo · 1º de dezembro de 2026</p></footer>
 <div id="measure"></div>
 <button id="back" type="button" aria-label="Voltar para onde estava"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</button>
 
@@ -682,6 +682,14 @@ $('#back').addEventListener('click',()=>{
   }
   if(s.page!=null)pendingPage=s.page;else restoreY=s.y;
   location.hash=s.hash;
+});
+const LINK='https://lupercerocha.github.io/santaludovina/?v=2';
+const MSG='Feliz aniversário, meu amor! 🌹\n\nPreparamos um presente especial para você: o livrinho de *Santa Liduína*, com a vida dela, o livro completo para folhear e a novena.\n\n1) Abra: '+LINK+'\n2) Toque em *Abrir o livro* e passe as páginas como num livro de verdade.\n3) Instale na tela inicial do celular para ter sempre por perto.\n\nCom todo o amor,\nLuperce, Dom João Batista, Vitor, Davi e Théo';
+$('#share').addEventListener('click',async()=>{
+  const out=$('#shared');
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:MSG});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(MSG);out.textContent='Mensagem copiada com o link. Agora é só colar no WhatsApp.'}
+  catch(e){const t=document.createElement('textarea');t.value=MSG;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();out.textContent=ok?'Mensagem copiada com o link. Agora é só colar no WhatsApp.':'Não consegui copiar aqui. Copie o link: '+LINK}
 });
 document.querySelectorAll('.tl li[data-ch],.tl li[data-go]').forEach(li=>{li.classList.add('go');li.tabIndex=0;li.setAttribute('role','link');li.addEventListener('keydown',e=>{if(e.key==='Enter')li.click()})});
 route();
