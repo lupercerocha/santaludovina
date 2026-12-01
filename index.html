@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Liduína · Para Carolina</title>
+<meta name="theme-color" content="#13233d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Santa Liduína">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terno, devocional, um presente de aniversário — poucas cores, muito ar, detalhe fino.
+   IDEA: um santinho/livro de orações antigo de Schiedam: noite de inverno sobre o canal gelado, e a roseira que floresce.
+   PICTURE: o próprio livro em flipbook; no início, a capa original emoldurada por um ramo de rosas.
+   COLOUR/TYPE: azul-noite de inverno (dominante), rosa da roseira (apoio), ouro velho (acento); papel do livro em branco quente.
+   LAYOUT: abas de largura total; cada aba é uma faixa de ponta a ponta, sem sobras laterais. */
+:root{--night:#13233d;--night2:#1b3152;--ice:#dfeaf6;--ice2:#9fb9d6;--rose:#e58aa3;--rose2:#b23c5f;--gold:#d8b36a;--paper:#fffdf8;--ink:#2b2531;--muted:#6d6474;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ice);font:17px/1.6 "Crimson Pro",Georgia,serif;overflow-x:clip}
+a{color:var(--rose)}
+button{font:inherit}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(19,35,61,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(223,234,246,.12);display:flex;align-items:center;gap:16px;padding:8px max(3vw,14px);flex-wrap:wrap}
+header .brand{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--ice);text-decoration:none;line-height:1;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--ice2);text-decoration:none;padding:10px 14px;border-radius:999px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--ice);color:var(--night)}
+nav a:hover{color:var(--ice)}nav a[aria-current=page]:hover{color:var(--night)}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.band{padding:clamp(28px,4vw,64px) max(4vw,16px)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.05;margin:0 0 .4em;text-wrap:balance;color:#fff}
+h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;line-height:1.15;margin:0 0 .35em;color:#fff}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--ice);max-width:70ch}
+.small{font-size:14px;color:var(--ice2)}
+/* PRESENTE */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;min-height:calc(100vh - 62px);background:radial-gradient(120% 90% at 80% 10%,#26426b 0%,var(--night) 60%)}
+.hero .for{font-family:"Pinyon Script",cursive;font-size:clamp(64px,10vw,150px);line-height:.95;color:#fff;margin:0}
+.hero .date{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,32px);color:var(--gold);margin:.3em 0 .6em}
+.hero .lead{max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--ice2);background:transparent;color:var(--ice);text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;cursor:pointer}
+.btn.solid{background:var(--rose);border-color:var(--rose);color:var(--night)}
+.frame{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:3/4.2}
+.frame .arch{position:absolute;inset:7% 12% 4%;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#e9e3d4}
+.frame .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;background:var(--rose);opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(-60px,110vh,0) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petals{display:none}}
+.letter{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);background:var(--paper);color:var(--ink)}
+.letter .txt{font-size:clamp(18px,1.5vw,21px);line-height:1.65}
+.letter .txt p{margin:0 0 .9em}
+.letter .open{font-family:"Pinyon Script",cursive;font-size:52px;color:var(--rose2);line-height:1;margin:0 0 .3em}
+.sign{border-left:2px solid var(--rose);padding-left:clamp(16px,2vw,32px);align-self:end}
+.sign .k{font-size:14px;color:var(--muted);margin:0}
+.sign .n{font-family:"Pinyon Script",cursive;font-size:40px;line-height:1.1;color:var(--ink);margin:0 0 .5em}
+.sign ul{list-style:none;padding:0;margin:0}
+.sign li{font-family:"Pinyon Script",cursive;font-size:32px;line-height:1.25;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);background:var(--night2)}
+.card{border:1px solid rgba(223,234,246,.16);border-radius:18px;padding:22px;background:rgba(255,255,255,.03)}
+.card p{margin:.2em 0 0;color:var(--ice)}
+.card a{display:inline-block;margin-top:10px;font-weight:600}
+/* LIVRO */
+.bookbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px max(3vw,14px);background:var(--night2);border-bottom:1px solid rgba(223,234,246,.1)}
+.bookbar select,.bookbar button{min-height:44px;border-radius:999px;border:1px solid var(--ice2);background:var(--night);color:var(--ice);padding:6px 16px;font-size:16px;cursor:pointer}
+.bookbar select{max-width:280px}
+.bookbar .pn{min-width:120px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:19px}
+#stage{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:18px 0 28px;background:radial-gradient(80% 60% at 50% 30%,#2a4670,var(--night) 75%);min-height:400px;overflow:hidden}
+#stage .wait{padding:80px 20px;color:var(--ice2)}
+.hint{text-align:center;color:var(--ice2);font-size:14px;margin:0;padding:0 16px 18px;background:var(--night)}
+/* páginas */
+.pg{background:var(--paper);color:var(--ink);overflow:hidden}
+.pg .in{position:absolute;inset:8.5% 10% 9% 10%;overflow:hidden;font-size:var(--fs,16px);line-height:1.5;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.pg .in p{margin:0;text-indent:1.4em}
+.pg .in p.c,.pg .in p.first{text-indent:0}
+.pg .in p.first::first-letter{font-family:"Cormorant Garamond",serif;float:left;font-size:3.3em;line-height:.82;padding:.06em .08em 0 0;color:var(--rose2)}
+.pg .in b.ri{font-variant:small-caps;letter-spacing:.02em;color:var(--rose2);font-weight:600}
+.pg .in .chap{text-align:center;margin:0 0 1.1em}
+.pg .in .chap .num{display:block;font-family:"Cormorant Garamond",serif;font-size:1.05em;color:var(--rose2);letter-spacing:.06em}
+.pg .in .chap .t{display:block;font-family:"Cormorant Garamond",serif;font-size:1.75em;line-height:1.1;font-weight:500;text-wrap:balance}
+.pg .in .chap svg{display:block;margin:.4em auto 0;width:40%;height:auto}
+.pg .in .sub{text-align:center;font-style:italic;color:var(--muted);margin:-.6em 0 1em}
+.pg .in h4{font-family:"Cormorant Garamond",serif;font-size:1.2em;font-weight:600;color:var(--rose2);text-align:center;margin:.9em 0 .3em}
+.pg .in .epi{font-style:italic;text-align:center;margin:.4em .6em .2em;text-indent:0}
+.pg .in .att{text-align:right;font-size:.88em;color:var(--muted);margin:0 0 .8em;text-indent:0}
+.pg .in .vs{text-align:center;font-style:italic;margin:.5em 0;text-indent:0;line-height:1.45}
+.pg .rh,.pg .fo{position:absolute;left:10%;right:10%;font-family:"Cormorant Garamond",serif;font-size:13px;color:var(--muted);text-align:center}
+.pg .rh{top:3.6%;font-style:italic}.pg .fo{bottom:3.4%}
+.pg.l{box-shadow:inset -18px 0 28px -18px rgba(60,40,30,.28)}
+.pg.r{box-shadow:inset 18px 0 28px -18px rgba(60,40,30,.28)}
+.cover{background:linear-gradient(160deg,#20395e,#13233d);color:var(--ice)}
+.cover .ci{position:absolute;inset:6%;border:1.5px solid var(--gold);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 6%;text-align:center}
+.cover .ci .t1{font-family:"Cormorant Garamond",serif;letter-spacing:.18em;font-size:13px;color:var(--gold)}
+.cover .ci .t2{font-family:"Pinyon Script",cursive;font-size:clamp(34px,4.6vw,56px);line-height:1;color:#fff;margin:.1em 0}
+.cover .ci .t3{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ice2)}
+.cover .ci .pic{width:62%;aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;border:1.5px solid var(--gold)}
+.cover .ci .pic img{width:100%;height:100%;object-fit:cover}
+.cover.back .ci{justify-content:center;gap:14px}
+.endp{background:#efe6f0}
+.center{position:absolute;inset:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.center .sc{font-family:"Pinyon Script",cursive;font-size:clamp(30px,3.4vw,44px);color:var(--rose2);line-height:1.1}
+.center p{margin:.3em 0;font-family:"Cormorant Garamond",serif;font-size:17px}
+.toc{list-style:none;padding:0;margin:0;font-size:.95em}
+.toc li{display:flex;gap:6px;align-items:baseline;padding:.18em 0;cursor:pointer}
+.toc li span:first-child{flex:none;max-width:82%}
+.toc li i{flex:1;border-bottom:1px dotted #b9adb9;transform:translateY(-4px)}
+.toc li:hover{color:var(--rose2)}
+#measure{position:absolute;left:-10000px;top:0;visibility:hidden}
+/* VIDA */
+.vhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;background:radial-gradient(100% 90% at 10% 0%,#2a4670,var(--night) 70%)}
+.vhero svg{width:100%;height:auto;display:block;border-radius:18px}
+.facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:rgba(223,234,246,.15);padding:0}
+.facts>*{background:var(--night2);padding:22px clamp(14px,1.6vw,24px)}
+.facts .k{font-size:14px;color:var(--ice2);margin:0}
+.facts .v{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2vw,28px);line-height:1.15;color:#fff;margin:.2em 0 0}
+.facts .d{font-size:14px;color:var(--ice2);margin:.3em 0 0}
+.tl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--paper);color:var(--ink)}
+.tl h2{color:var(--ink)}
+.tl ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,64px)}
+.tl li{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid #eadfe3}
+.tl .y{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1;color:var(--rose2);font-weight:600;white-space:nowrap}
+.tl li p{margin:0}
+.essay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.essay article p{margin:0 0 .8em}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.names li{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-family:"Cormorant Garamond",serif;font-size:19px}
+.lessons{background:var(--rose);color:var(--night)}
+.lessons h2{color:var(--night)}
+.lessons .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.lessons .grid div{background:rgba(255,255,255,.35);border-radius:16px;padding:18px}
+.lessons h3{color:var(--night);font-size:22px}
+.lessons p{margin:0}
+.src{background:var(--night2)}
+.src ul{columns:2;column-gap:40px;padding-left:1.1em;margin:0}
+.src li{margin:0 0 .5em;break-inside:avoid}
+/* IMAGENS */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.gal figure{margin:0;background:var(--night2);border-radius:18px;overflow:hidden;border:1px solid rgba(223,234,246,.12);display:flex;flex-direction:column}
+.gal figure>img,.gal figure>svg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9e3d4}
+.gal figure.tall>img{aspect-ratio:3/4;object-fit:contain;background:#efe9dc}.gal figure.tall>svg{aspect-ratio:3/4;background:#f6eef2}
+.gal figcaption{padding:14px 18px 18px}
+.gal figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:#fff;font-weight:600}
+.gal figcaption span{font-size:15px;color:var(--ice2)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.links a{display:block;padding:16px 18px;border:1px solid rgba(223,234,246,.2);border-radius:14px;text-decoration:none;color:var(--ice)}
+.links a b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;color:#fff}
+.links a span{font-size:15px;color:var(--ice2)}
+a.fx{display:block;text-decoration:none;color:inherit;background:var(--night2);padding:22px clamp(14px,1.6vw,24px);transition:background .2s}
+a.fx:hover,a.fx:focus-visible{background:#24406a}
+.more{display:inline-block;margin-top:8px;font-size:14px;color:var(--rose);font-weight:600}
+.tl li.go{cursor:pointer;border-radius:8px;transition:background .2s}
+.tl li.go:hover,.tl li.go:focus-visible{background:#f7e9ee;outline:none}
+.tl li.go p::after{content:" →";color:var(--rose2);font-weight:600}
+.names a{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-family:"Cormorant Garamond",serif;font-size:19px;text-decoration:none;min-height:40px}
+.names a:hover{background:var(--gold);color:var(--night)}
+.namegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:16px}
+.namegrid div{border:1px solid rgba(223,234,246,.16);border-radius:16px;padding:18px;scroll-margin-top:90px}
+.namegrid div:target,.flash{box-shadow:0 0 0 2px var(--gold)}
+.namegrid b{font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff;display:block}
+.namegrid p{margin:.3em 0 0;color:var(--ice)}
+.essay article a.more{margin-top:0}
+.ver{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--gold);white-space:nowrap}
+.ver a{color:var(--ice2);margin-left:8px;font-size:16px}
+@media(max-width:800px){.namegrid{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(4vw,16px);text-align:center;color:var(--ice2);font-size:15px;border-top:1px solid rgba(223,234,246,.1)}
+@media(max-width:1100px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.lessons .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.essay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.hero,.vhero,.letter{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.frame{width:min(80%,360px)}.trio,.gal,.links{grid-template-columns:minmax(0,1fr)}.tl ol{grid-template-columns:minmax(0,1fr)}.src ul{columns:1}.sign{border-left:0;border-top:2px solid var(--rose);padding:18px 0 0}}
+@media(max-width:600px){header .brand{display:none}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none}#ver{display:none}.bookbar select{flex:1 1 60%!important;flex-basis:auto!important}.hm{display:none}.bookbar{gap:6px;padding:8px}.bookbar button{padding:6px 14px}.bookbar .pn{min-width:84px;font-size:17px}#stage{padding:10px 0 16px}header{padding:6px 12px;gap:4px}nav{margin-left:0}nav a{padding:6px 9px;font-size:16px;min-height:40px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.essay,.lessons .grid{grid-template-columns:minmax(0,1fr)}header .brand{font-size:26px}nav a{padding:8px 10px;font-size:17px}.bookbar select{max-width:100%;flex-basis:100%;min-height:40px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#presente">Santa Liduína</a>
+  <nav aria-label="Seções">
+    <a href="#presente">Para você</a>
+    <a href="#livro">O livro</a>
+    <a href="#integra">Na íntegra</a>
+    <a href="#vida">Vida e história</a>
+    <a href="#imagens">Imagens</a>
+  </nav>
+</header>
+
+<!-- ============ PARA VOCÊ ============ -->
+<main>
+<section class="view" id="v-presente">
+  <div class="band hero">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div>
+      <p class="for">Para Carolina</p>
+      <p class="date">1º de dezembro de 2026 · feliz aniversário</p>
+      <p class="lead">Um livro antigo, uma santa que fez florir a própria dor e todo o amor da sua família. Folheie a <em>Vida abreviada de Santa Liduína</em>, conheça a história dela e guarde a novena para os dias em que precisar.</p>
+      <div class="cta">
+        <a class="btn solid" href="#livro">Abrir o livro</a>
+        <a class="btn" href="#vida">Vida e história</a>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="arch"><img src="capa.jpg" alt="Capa original do livro Vida Abreviada de Santa Liduína, com o retrato da santa"></div>
+      <svg viewBox="0 0 400 560" aria-hidden="true">
+        <defs>
+          <g id="rose"><circle r="15" fill="#e58aa3"/><path d="M-9-3a10 10 0 0 1 18 0M-6 3a7 7 0 0 0 12 0M-4-7a6 6 0 0 1 9 4" stroke="#b23c5f" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+          <g id="leaf"><path d="M0 0c8-10 22-10 28 0c-8 8-20 8-28 0z" fill="#6f9a7d"/></g>
+          <g id="bud"><path d="M0 8c-7-4-7-14 0-20c7 6 7 16 0 20z" fill="#e58aa3"/><path d="M-5 6c3 3 7 3 10 0" stroke="#6f9a7d" stroke-width="3" fill="none"/></g>
+        </defs>
+        <path d="M40 540C30 420 70 300 60 190 52 110 110 40 200 30" stroke="#6f9a7d" stroke-width="3" fill="none"/>
+        <use href="#leaf" transform="translate(52 430) rotate(-30)"/><use href="#leaf" transform="translate(64 300) rotate(200)"/><use href="#leaf" transform="translate(70 170) rotate(-60)"/><use href="#leaf" transform="translate(120 66) rotate(-10)"/>
+        <use href="#rose" transform="translate(46 470)"/><use href="#rose" transform="translate(66 350) scale(1.2)"/><use href="#rose" transform="translate(58 230)"/><use href="#rose" transform="translate(95 105) scale(1.15)"/><use href="#rose" transform="translate(160 44) scale(.9)"/>
+        <use href="#bud" transform="translate(212 28) rotate(70)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="band letter">
+    <div class="txt">
+      <p class="open">Carolina,</p>
+      <p>Hoje é o seu dia, e quisemos lhe dar algo que não se encontra em loja nenhuma: a história de uma mulher que transformou a dor em amor e a paciência em flor.</p>
+      <p>Este livrinho, impresso em 1958 e guardado com carinho por uma amiga sua, passou por muitas mãos que rezaram com ele. Nós o digitalizamos página por página, reescrevemos o texto com cuidado para que fique leve de ler e juntamos tudo o que conseguimos descobrir sobre Santa Liduína — a Ludovina, a Lidvina de Schiedam.</p>
+      <p>Liduína esperou com fé até que a roseira florescesse por inteiro. Você faz florir a nossa casa todos os dias: no cuidado, na fé, na paciência e na alegria que espalha por onde passa.</p>
+      <p>Que ela interceda por você, guarde a sua saúde e encha o seu coração de paz. Feliz aniversário!</p>
+    </div>
+    <div class="sign">
+      <p class="k">Com todo o amor do seu esposo</p>
+      <p class="n">Luperce</p>
+      <p class="k">e dos seus filhos</p>
+      <ul><li>Dom João Batista</li><li>Vitor Negrão</li><li>Davi Negrão</li><li>Théo Negrão</li></ul>
+    </div>
+  </div>
+
+  <div class="band trio">
+    <div class="card"><h3>O livro</h3><p>A <em>Vida abreviada de Santa Liduína</em>, do Pe. Guilherme Vaessen, com a novena completa, em páginas que viram como as de um livro de verdade.</p><a href="#livro">Folhear →</a></div>
+    <div class="card"><h3>Vida e história</h3><p>Da queda no gelo em 1395 à Basílica de Schiedam: datas, biógrafos, relíquias, padroados e o que a história e a medicina dizem dela.</p><a href="#vida">Conhecer →</a></div>
+    <div class="card"><h3>Imagens</h3><p>A capa original do livro, ilustrações feitas para este presente e as obras históricas sobre a santa para visitar.</p><a href="#imagens">Ver →</a></div>
+  </div>
+</section>
+
+<!-- ============ O LIVRO ============ -->
+<section class="view" id="v-livro">
+  <div class="bookbar">
+    <span class="ver" id="ver">Versão atualizada<a href="#integra">ver na íntegra</a></span>
+    <select id="toc" aria-label="Ir para o capítulo"><option>Sumário…</option></select>
+    <button id="prev" aria-label="Página anterior">‹<span class="hm"> Anterior</span></button>
+    <span class="pn" id="pn">—</span>
+    <button id="next" aria-label="Próxima página"><span class="hm">Próxima </span>›</button>
+    <button id="fsm" aria-label="Diminuir letra">A−</button>
+    <button id="fsp" aria-label="Aumentar letra">A+</button>
+  </div>
+  <div id="stage"><p class="wait">Preparando o livro…</p></div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<!-- ============ VIDA E HISTÓRIA ============ -->
+<section class="view" id="v-vida">
+  <div class="band vhero">
+    <div>
+      <h2>Santa Liduína de Schiedam</h2>
+      <p class="lead">Uma moça holandesa que caiu no gelo aos quinze anos e passou os 38 seguintes num leito de dor — e dali consolou, aconselhou e amparou uma cidade inteira. A Igreja a celebra em 14 de abril e a invoca pelos doentes crônicos e pelas pessoas aflitas; os holandeses a fizeram padroeira dos patinadores.</p>
+      <ul class="names" aria-label="Nomes pelos quais é conhecida"><li><a href="#vida" data-to="n-liduina">Liduína</a></li><li><a href="#vida" data-to="n-ludovina">Ludovina</a></li><li><a href="#vida" data-to="n-lidvina">Lidvina</a></li><li><a href="#vida" data-to="n-lidwina">Lidwina</a></li><li><a href="#vida" data-to="n-lydwine">Lydwine</a></li><li><a href="#vida" data-to="n-liedewij">Liedewij</a></li></ul>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Ilustração: canal gelado de Schiedam à noite, com patinadores e a torre da igreja">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2e"/><stop offset="1" stop-color="#2a4670"/></linearGradient>
+      <linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dcef"/><stop offset="1" stop-color="#e9f1f9"/></linearGradient></defs>
+      <rect width="640" height="420" fill="url(#sk)"/>
+      <circle cx="520" cy="80" r="34" fill="#f4ead2"/><circle cx="508" cy="74" r="34" fill="#16263f" opacity=".0"/>
+      <g fill="#fff" opacity=".7"><circle cx="80" cy="60" r="1.6"/><circle cx="160" cy="110" r="1.2"/><circle cx="300" cy="50" r="1.5"/><circle cx="420" cy="140" r="1.1"/><circle cx="600" cy="170" r="1.3"/><circle cx="240" cy="160" r="1"/></g>
+      <g fill="#0b1626">
+        <path d="M60 260h70v-60l20-30 20 30v60h40v-40h50v40h30v-110l12-50 12 50v110h40v-30h60v30h60l30-44 30 44v-20h90v80H60z"/>
+        <path d="M512 236l-34-34m34 34l34-34m-34 34l-34 34m34-34l34 34" stroke="#0b1626" stroke-width="8"/>
+        <rect x="506" y="230" width="12" height="40"/>
+      </g>
+      <g fill="#f4c96b" opacity=".85"><rect x="150" y="225" width="8" height="12"/><rect x="226" y="236" width="8" height="10"/><rect x="330" y="232" width="7" height="10"/><rect x="420" y="240" width="7" height="10"/></g>
+      <path d="M0 286h640v134H0z" fill="url(#ic)"/>
+      <path d="M40 330c120-10 240 10 360 0s180-6 220-2M20 380c160-12 320 8 600-6" stroke="#a9c3de" stroke-width="2" fill="none"/>
+      <g fill="#13233d">
+        <g transform="translate(170 300)"><circle cx="0" cy="-34" r="7"/><path d="M-8-26h16l6 30h-28z"/><path d="M-6 4l-10 20M6 4l12 18" stroke="#13233d" stroke-width="5"/><path d="M-24 25h16M12 24h16" stroke="#13233d" stroke-width="3"/></g>
+        <g transform="translate(260 312)"><circle cx="0" cy="-34" r="7"/><path d="M-8-26h16l8 30h-30z"/><path d="M-4 4l-6 20M6 4l14 16" stroke="#13233d" stroke-width="5"/><path d="M-18 25h16M14 21h16" stroke="#13233d" stroke-width="3"/></g>
+        <g transform="translate(372 350) rotate(-72)"><circle cx="0" cy="-34" r="7"/><path d="M-8-26h16l6 30h-28z"/><path d="M-6 4l-8 20M6 4l8 20" stroke="#13233d" stroke-width="5"/></g>
+      </g>
+      <g fill="#e58aa3"><circle cx="362" cy="318" r="3"/><circle cx="352" cy="308" r="2"/></g>
+      <text x="320" y="405" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="17" fill="#13233d">Schiedam, inverno de 1395</text>
+    </svg>
+  </div>
+
+  <div class="facts">
+    <a class="fx" href="#livro" data-ch="I"><p class="k">Nascimento</p><p class="v">18 de março de 1380</p><p class="d">Schiedam, Domingo de Ramos*</p><span class="more">Ler no livro →</span></a>
+    <a class="fx" href="#livro" data-ch="II"><p class="k">A queda no gelo</p><p class="v">Inverno de 1395</p><p class="d">aos 15 anos, costela quebrada</p><span class="more">Ler no livro →</span></a>
+    <a class="fx" href="#livro" data-ch="III"><p class="k">No leito</p><p class="v">38 anos</p><p class="d">de 1395 a 1433</p><span class="more">Ler no livro →</span></a>
+    <a class="fx" href="#livro" data-ch="X"><p class="k">Morte</p><p class="v">14 de abril de 1433</p><p class="d">Terça-feira de Páscoa, aos 53</p><span class="more">Ler no livro →</span></a>
+    <a class="fx" href="#livro" data-ch="X" data-q="glorificação"><p class="k">Culto confirmado</p><p class="v">14 de março de 1890</p><p class="d">pelo Papa Leão XIII</p><span class="more">Ler no livro →</span></a>
+    <a class="fx" href="#livro" data-ch="Novena a Santa Liduína"><p class="k">Festa</p><p class="v">14 de abril</p><p class="d">Basílica de Schiedam, Holanda</p><span class="more">Rezar a novena →</span></a>
+  </div>
+
+  <div class="band tl">
+    <h2>Linha do tempo</h2>
+    <ol>
+      <li data-ch="I"><span class="y">1380</span><p>Nasce em Schiedam, perto de Roterdã, filha de Pedro, guarda-noturno de família nobre empobrecida, e de Petronila. Era a única menina entre nove irmãos.</p></li>
+      <li data-ch="II"><span class="y">≈1392</span><p>Ainda menina, consagra-se a Deus e reza longamente diante da imagem milagrosa de Nossa Senhora de Schiedam. Recusa pretendentes.</p></li>
+      <li data-ch="II"><span class="y">1395</span><p>Num inverno rigoroso, vai patinar no canal com as amigas, é derrubada por uma companheira e quebra uma costela do lado direito. Nunca mais se recupera.</p></li>
+      <li data-ch="V"><span class="y">1395–1407</span><p>As doenças se multiplicam. Em meio à revolta e à “noite escura”, o padre João Pot a ensina a unir o seu sofrimento à Paixão de Cristo.</p></li>
+      <li data-ch="VII"><span class="y">≈1407</span><p>Aos 27 anos começam os êxtases e visões: o anjo da guarda, Nossa Senhora, o Menino Jesus. Cresce a fama de conselheira e curadora.</p></li>
+      <li data-ch="VII"><span class="y">1412</span><p>Data atribuída à visão eucarística da hóstia milagrosa, pintada séculos depois por Jan Dunselman na Basílica de Schiedam.</p></li>
+      <li data-ch="X"><span class="y">1433</span><p>Morre na Terça-feira de Páscoa, 14 de abril. Testemunhas contam que o corpo, antes tão ferido, apareceu sereno e belo.</p></li>
+      <li data-ch="X"><span class="y">1434</span><p>Um ano depois, ergue-se uma capela sobre o túmulo, que vira lugar de romaria.</p></li>
+      <li data-ch="VII"><span class="y">1448–1456</span><p>Tomás de Kempis, autor da <em>Imitação de Cristo</em>, e o franciscano Johannes Brugman escrevem as suas vidas, a partir dos relatos do parente João Gerlac e do confessor João Walter.</p></li>
+      <li data-go="imagens"><span class="y">1498</span><p>A biografia de Brugman é impressa em Schiedam com xilogravuras. A cena da queda no gelo é a imagem de patinação mais antiga dos Países Baixos.</p></li>
+      <li data-ch="X"><span class="y">1615</span><p>Em tempos de guerras religiosas, as relíquias são levadas para Bruxelas.</p></li>
+      <li data-ch="X"><span class="y">1871</span><p>Parte das relíquias volta a Schiedam.</p></li>
+      <li data-ch="X"><span class="y">1890</span><p>Em 14 de março, Leão XIII confirma o culto que existia havia séculos — uma canonização “equipolente”.</p></li>
+      <li data-go="fontes"><span class="y">1901</span><p>O escritor francês J.-K. Huysmans publica <em>Sainte Lydwine de Schiedam</em>, que leva a sua história ao mundo.</p></li>
+      <li data-go="imagens"><span class="y">1931</span><p>A grande igreja neogótica de Schiedam (1878–1881) é dedicada a ela. Hoje é a Basílica de Santa Liduína e Nossa Senhora do Rosário e guarda os seus restos.</p></li>
+      <li data-ch="@capa"><span class="y">1945–58</span><p>Em Fortaleza, o lazarista Pe. Guilherme Vaessen publica a <em>Vida abreviada de Santa Liduína</em> — este livro —, que chega à 5ª edição em 1958.</p></li>
+    </ol>
+    <p class="small" style="color:var(--muted);margin-top:14px">* Esta é a data do livro e do Vaticano. Algumas enciclopédias registram 18 de abril.</p>
+  </div>
+
+  <div class="band">
+    <div class="essay">
+      <article><h3>Uma família pobre e cheia de fé</h3><p>Os pais de Liduína tinham origem nobre, mas viviam com pouco: Pedro trabalhava como guarda-noturno da cidade. A menina ajudava a mãe em casa e fugia para a igreja sempre que podia, para visitar a imagem de Nossa Senhora que, segundo a tradição, se recusara a deixar Schiedam.</p><p>Bonita e disputada, avisou ao pai que pertenceria só a Deus. A doença que veio depois foi, nas palavras do livro, o começo de um longo Calvário.</p><a class="more" href="#livro" data-ch="I">Ler o capítulo I no livro →</a></article>
+      <article><h3>Trinta e oito anos num leito</h3><p>A costela quebrada infeccionou, e a ela se somaram feridas, febres, paralisia quase total, sangramentos e a perda de um olho. Um médico famoso da época, André van Delft, disse não haver cura humana para aquilo.</p><p>Hoje alguns pesquisadores veem no relato um dos primeiros casos documentados de esclerose múltipla. É só uma hipótese, mas mostra como a sua história ainda intriga a medicina.</p><a class="more" href="#livro" data-ch="III">Ler o capítulo III no livro →</a></article>
+      <article><h3>Da revolta à entrega</h3><p>Liduína não aceitou a dor de uma vez. Chorou, perguntou a Deus por que as amigas passavam rindo sobre o gelo enquanto ela sofria. O padre João Pot lhe mostrou que podia oferecer a dor unida à de Cristo, como os diques que protegem a Holanda do mar.</p><p>Daí em diante passou a dizer: “Seja feita a vossa vontade”. E o seu quarto virou lugar de consolo para os outros.</p><a class="more" href="#livro" data-ch="IV">Ler o capítulo IV no livro →</a></article>
+      <article><h3>A caridade de quem nada tinha</h3><p>Vendeu os poucos móveis que herdou e deu até a própria cama aos pobres, deitando-se numa tábua com palha. As doações que recebia, até de nobres, iam direto para os necessitados. A tradição guarda os milagres da carne que se multiplicou na panela e da “bolsa de Deus”.</p><a class="more" href="#livro" data-ch="VIII">Ler o capítulo VIII no livro →</a></article>
+      <article><h3>Mística e conselheira</h3><p>Recebia visitas de todo tipo: pedidos de conselho, de oração, de reconciliação. Os seus biógrafos contam êxtases, visões do anjo da guarda e de Nossa Senhora e um profundo amor à Eucaristia. Nos últimos anos, quase não se alimentava de outra coisa senão da comunhão.</p><a class="more" href="#livro" data-ch="VII">Ler o capítulo VII no livro →</a></article>
+      <article><h3>A roseira</h3><p>Perto do fim, o anjo lhe mostrou uma roseira: ela partiria quando todos os botões tivessem aberto. Na Páscoa de 1433 disse que só faltava um botão. Morreu dois dias depois, na Terça-feira de Páscoa. É por isso que a rosa acompanha a sua memória — e este presente.</p><a class="more" href="#livro" data-ch="X">Ler o capítulo X no livro →</a></article>
+    </div>
+  </div>
+
+  <div class="band" id="nomes" style="background:var(--night2)">
+    <h3>Os nomes dela</h3>
+    <p class="lead">É a mesma santa: o nome mudou conforme a língua de cada país que a conheceu.</p>
+    <div class="namegrid">
+      <div id="n-liedewij"><b>Liedewij</b><p>A forma holandesa, da própria Schiedam. Assim a chamam na sua terra e na basílica onde repousa.</p></div>
+      <div id="n-lidwina"><b>Lidwina</b><p>A forma latina usada pelos primeiros biógrafos, como Tomás de Kempis, e hoje a mais comum em inglês e alemão.</p></div>
+      <div id="n-lydwine"><b>Lydwine</b><p>O nome em francês, que ficou famoso com o livro de J.-K. Huysmans, <em>Sainte Lydwine de Schiedam</em> (1901).</p></div>
+      <div id="n-liduina"><b>Liduína</b><p>O nome em português usado no livro do Pe. Vaessen. Segundo os biógrafos, significaria “sofrer longamente”, uma explicação tradicional, não um estudo dos linguistas.</p></div>
+      <div id="n-lidvina"><b>Lidvina</b><p>A forma portuguesa mais próxima do latim, adotada pela Wikipédia em português e por alguns livros de santos.</p></div>
+      <div id="n-ludovina"><b>Ludovina</b><p>A forma popular no Brasil, usada por exemplo pela Canção Nova. Também batizou muitas meninas, como o próprio livro conta.</p></div>
+    </div>
+  </div>
+
+  <div class="band lessons">
+    <h2>O que ela ensina ao coração</h2>
+    <div class="grid">
+      <div><h3>Paciência que floresce</h3><p>Nada se perde quando é oferecido com amor; cada dia difícil é um botão que ainda vai abrir.</p></div>
+      <div><h3>Esquecer-se de si</h3><p>Mesmo no leito, ela pensava primeiro nos outros: nos pobres, nos aflitos, nos que vinham chorar ao seu lado.</p></div>
+      <div><h3>Confiança de filha</h3><p>“Procurai a misericórdia de Deus como a criança procura o colo da mãe.”</p></div>
+      <div><h3>Verdade com bondade</h3><p>Dava conselhos firmes, mas sempre com ternura — e sabia esperar a conversão de cada um.</p></div>
+      <div><h3>Fé na Eucaristia</h3><p>Fez da comunhão o seu alimento e a sua força nos dias mais escuros.</p></div>
+    </div>
+  </div>
+
+  <div class="band src" id="fontes">
+    <h3>Fontes para continuar a leitura</h3>
+    <ul>
+      <li><a href="https://pt.wikipedia.org/wiki/Lidvina">Lidvina — Wikipédia</a></li>
+      <li><a href="https://santo.cancaonova.com/santo/santa-ludovina/">Santa Ludovina — Canção Nova</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Lidwina">Lidwina — Wikipedia (inglês)</a></li>
+      <li><a href="https://www.newadvent.org/cathen/09233a.htm">St. Lidwina — Catholic Encyclopedia (1913)</a></li>
+      <li><a href="https://vaticanstate.va/en/state-and-government/general-informations/saint-of-the-day/3994-april-14-saint-lidwina.html">Santa do dia, 14 de abril — Estado da Cidade do Vaticano</a></li>
+      <li><a href="https://www.sdam.nl/uk/see-and-do/information/lidwina">Lidwina — turismo oficial de Schiedam</a></li>
+      <li><a href="https://schaatshistorie.nl/english/the-history-of-skating/skating-early-text/lidwina-skating-image">A xilogravura de 1498 e a história da patinação</a></li>
+      <li>Pe. Guilherme Vaessen, C.M. <em>Vida abreviada de Santa Liduína</em>. 5ª ed., Fortaleza, 1958.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ IMAGENS ============ -->
+<section class="view" id="v-imagens">
+  <div class="band">
+    <h2>Imagens</h2>
+    <p class="lead">A capa original do livro, ilustrações feitas especialmente para este presente e, logo abaixo, as obras de arte históricas sobre Santa Liduína para abrir e contemplar.</p>
+    <div class="gal" style="margin-top:22px">
+      <figure class="tall"><img src="capa.jpg" alt="Capa do livro Vida Abreviada de Santa Liduína, 5ª edição"><figcaption><b>A capa do livro</b><span>Vida Abreviada de Santa Liduína, Pe. Guilherme Vaessen — 5ª edição, 1958, com o retrato da santa.</span></figcaption></figure>
+      <figure class="tall"><img src="retrato.jpg" alt="Retrato de Santa Liduína reclinada, reproduzido na capa do livro"><figcaption><b>O retrato da capa</b><span>Liduína reclinada, de olhos voltados para o alto — a imagem que acompanha o livro há décadas.</span></figcaption></figure>
+      <figure class="tall">
+        <svg viewBox="0 0 300 400" role="img" aria-label="Ilustração: a roseira com todas as rosas abertas e um último botão">
+          <rect width="300" height="400" fill="#f6eef2"/>
+          <path d="M150 390C148 320 152 260 140 200S120 110 150 60M146 300c-30-20-60-24-80-50M144 240c30-14 60-10 86-40M140 170c-24-8-46-30-56-60M146 120c20-10 36-26 44-50" stroke="#5f8a6d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#5f8a6d"><path d="M100 286c10-14 28-14 34 0c-10 8-24 8-34 0z"/><path d="M190 226c10-14 28-14 34 0c-10 8-24 8-34 0z"/><path d="M108 150c10-14 28-14 34 0c-10 8-24 8-34 0z"/></g>
+          <g id="rr"><circle r="20" fill="#e58aa3"/><path d="M-12-4a14 14 0 0 1 24 0M-8 5a9 9 0 0 0 16 0M-5-10a8 8 0 0 1 12 5" stroke="#b23c5f" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+          <use href="#rr" x="66" y="250"/><use href="#rr" x="232" y="198"/><use href="#rr" x="84" y="108"/><use href="#rr" x="150" y="210"/><use href="#rr" x="118" y="330"/>
+          <g transform="translate(194 70)"><path d="M0 10c-9-5-9-18 0-26c9 8 9 21 0 26z" fill="#e58aa3"/><path d="M-7 8c4 4 10 4 14 0" stroke="#5f8a6d" stroke-width="4" fill="none"/></g>
+          <text x="150" y="30" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="26" fill="#b23c5f">só falta um botão</text>
+        </svg>
+        <figcaption><b>A roseira em flor</b><span>Ilustração feita para este presente: “Só falta um botão, e deixarei o vale de lágrimas.”</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: patinadores no canal gelado ao entardecer">
+          <rect width="400" height="300" fill="#f2d7c9"/><rect y="0" width="400" height="150" fill="#e9b9a6"/><circle cx="300" cy="120" r="40" fill="#f7e3c3"/>
+          <path d="M0 160h40v-30l12-20 12 20v30h50v-50h8v-30l8-30 8 30v30h8v50h70l20-30 20 30v-10h60v30H0z" fill="#7a4d5a"/>
+          <rect y="168" width="400" height="132" fill="#e8eff7"/><path d="M20 210c100-8 260 8 360-2M10 250c140-10 260 6 380-4" stroke="#b9cde2" stroke-width="2" fill="none"/>
+          <g fill="#13233d"><g transform="translate(120 205)"><circle cx="0" cy="-30" r="6"/><path d="M-7-23h14l5 26h-24z"/><path d="M-5 3l-8 16M5 3l10 15" stroke="#13233d" stroke-width="4"/></g><g transform="translate(200 215)"><circle cx="0" cy="-30" r="6"/><path d="M-7-23h14l5 26h-24z"/><path d="M-5 3l-6 16M5 3l12 13" stroke="#13233d" stroke-width="4"/></g><g transform="translate(270 232) rotate(-70)"><circle cx="0" cy="-30" r="6"/><path d="M-7-23h14l5 26h-24z"/></g></g>
+        </svg>
+        <figcaption><b>A queda no gelo</b><span>Ilustração inspirada na cena de 1395, quando Liduína tinha quinze anos.</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: hóstia luminosa com raios dourados sobre fundo azul">
+          <rect width="400" height="300" fill="#13233d"/>
+          <g stroke="#d8b36a" stroke-width="2" opacity=".7"><path d="M200 120l0-100M200 120l70-70M200 120l100 0M200 120l70 70M200 120l-70 70M200 120l-100 0M200 120l-70-70M200 120l36-92M200 120l92-36M200 120l92 36M200 120l-92 36M200 120l-92-36M200 120l-36-92"/></g>
+          <circle cx="200" cy="120" r="44" fill="#fffdf8" stroke="#d8b36a" stroke-width="3"/>
+          <path d="M200 96v48M180 116h40" stroke="#d8b36a" stroke-width="4"/>
+          <path d="M70 260c40-26 220-26 260 0z" fill="#fffdf8" opacity=".9"/><path d="M90 252h220" stroke="#e58aa3" stroke-width="2"/>
+        </svg>
+        <figcaption><b>A hóstia milagrosa</b><span>Ilustração da visão eucarística: a toalha branca que desce sobre o leito e a hóstia luminosa.</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração: silhueta da basílica neogótica de Schiedam">
+          <rect width="400" height="300" fill="#2a4670"/><circle cx="80" cy="70" r="26" fill="#f4ead2"/>
+          <path d="M60 260V170l40-40 40 40v-30h120v30l40-40 40 40v90zM196 140V60l14-40 14 40v80z" fill="#0f1c31"/>
+          <g fill="#f4c96b"><path d="M196 190a14 14 0 0 1 28 0v40h-28z"/><rect x="90" y="190" width="14" height="30" rx="7"/><rect x="300" y="190" width="14" height="30" rx="7"/></g>
+          <circle cx="210" cy="160" r="14" fill="none" stroke="#e58aa3" stroke-width="3"/>
+          <rect y="260" width="400" height="40" fill="#13233d"/>
+        </svg>
+        <figcaption><b>A basílica de Schiedam</b><span>Silhueta inspirada na igreja neogótica (1878–1881) onde hoje repousam os restos da santa.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:36px">Obras históricas para contemplar</h3>
+    <div class="links">
+      <a href="https://commons.wikimedia.org/wiki/Category:Liduina_van_Schiedam"><b>Galeria na Wikimedia Commons</b><span>Pinturas, gravuras, vitrais e fotos da basílica e das relíquias.</span></a>
+      <a href="https://schaatshistorie.nl/english/the-history-of-skating/skating-early-text/lidwina-skating-image"><b>A xilogravura de 1498</b><span>A queda de Liduína no gelo, da biografia de Brugman: a imagem de patinação mais antiga dos Países Baixos.</span></a>
+      <a href="https://bedevaart.meertens.knaw.nl/gallery/666/627"><b>Romaria e relíquias</b><span>Fotos da capela, da imagem de prata e da procissão com a relíquia em Schiedam.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Com amor, para Carolina — Luperce, Dom João Batista, Vitor, Davi e Théo · 1º de dezembro de 2026</footer>
+<div id="measure"></div>
+
+<script src="pf.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- abas ---------- */
+const views=['presente','livro','integra','vida','imagens'];
+function route(){
+  const h=(location.hash||'#presente').slice(1);const v=views.includes(h)?h:'presente';
+  const sec=v==='integra'?'livro':v;
+  ['presente','livro','vida','imagens'].forEach(x=>{$('#v-'+x).classList.toggle('on',x===sec)});
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+  if(pendingTo){const id=pendingTo;pendingTo=null;requestAnimationFrame(()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}})}
+  else window.scrollTo(0,0);
+  if(v==='livro'||v==='integra')ensureBook(v);
+}
+addEventListener('hashchange',route);
+
+/* ---------- pétalas ---------- */
+const pet=$('#petals');
+for(let i=0;i<16;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.transform='scale('+(.6+Math.random()*.8)+')';pet.appendChild(e)}
+
+/* ---------- texto do livro ---------- */
+let BLOCKS=null,SRC='',pendingCh=null,pendingQ=null,pendingTo=null;const CACHE={};
+function parse(txt){
+  const out=[];let verse=null;
+  for(const raw of txt.split('\n')){
+    const l=raw.trim();
+    if(!l.startsWith('> ')&&verse){out.push(verse);verse=null}
+    if(!l)continue;
+    if(l.startsWith('# ')||l.startsWith('@ ')){
+      const t=l.slice(2);const m=t.match(/^([IVX]+) — (.*)$/);
+      out.push({k:'chap',num:m?m[1]:'',t:m?m[2]:t});
+    }else if(l.startsWith('## '))out.push({k:'h4',t:l.slice(3)});
+    else if(l.startsWith('='))out.push({k:'sub',t:l.slice(1)});
+    else if(l.startsWith('~ '))out.push({k:'epi',t:l.slice(2)});
+    else if(l.startsWith('-- '))out.push({k:'att',t:'— '+l.slice(3)});
+    else if(l.startsWith('> ')){verse=verse||{k:'vs',lines:[]};verse.lines.push(l.slice(2))}
+    else{
+      const m=l.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+      out.push(m?{k:'p',ri:m[1],t:m[2]}:{k:'p',t:l});
+    }
+  }
+  if(verse)out.push(verse);
+  // marca o primeiro parágrafo após cada capítulo (capitular)
+  let after=false;for(const b of out){if(b.k==='chap')after=true;else if(b.k==='p'&&after){b.first=!b.ri;after=false}}
+  return out;
+}
+const ORN='<svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7h44M74 7h44" stroke="#d8b36a" stroke-width="1"/><circle cx="60" cy="7" r="5" fill="#e58aa3"/><path d="M53 7a7 7 0 0 1 14 0" stroke="#b23c5f" fill="none"/></svg>';
+function html(b,words){
+  switch(b.k){
+    case 'chap':return `<div class="chap">${b.num?`<span class="num">${esc(b.num)}</span>`:''}<span class="t">${esc(b.t)}</span>${ORN}</div>`;
+    case 'h4':return `<h4>${esc(b.t)}</h4>`;
+    case 'sub':return `<p class="sub">${esc(b.t)}</p>`;
+    case 'epi':return `<p class="epi">${esc(b.t)}</p>`;
+    case 'att':return `<p class="att">${esc(b.t)}</p>`;
+    case 'vs':return `<p class="vs">${b.lines.map(esc).join('<br>')}</p>`;
+    default:{
+      const w=words||b.t.split(' ');
+      const cls=b.cont?'c':(b.first?'first':'');
+      return `<p${cls?` class="${cls}"`:''}>${b.ri&&!b.cont?`<b class="ri">${esc(b.ri)}</b> `:''}${esc(w.join(' '))}</p>`;
+    }
+  }
+}
+
+/* ---------- paginação ---------- */
+let pf=null,dims=null,fs=0,fsAdj=0,toc=[],built=false;
+function computeDims(){
+  const W=$('#stage').clientWidth||innerWidth;
+  const top=$('header').offsetHeight+$('.bookbar').offsetHeight;
+  const Ha=Math.max(420,Math.min(980,innerHeight-top-56));
+  let w=Math.round(Ha*.68),H=Ha;
+  if(2*w>W-24){ // modo página única (celular)
+    w=Math.min(w,W-20);H=Math.max(420,Math.min(Ha,Math.round(w/.56)));
+  }
+  return {w,h:H};
+}
+function pageShell(cls){
+  const d=document.createElement('div');d.className='pg '+(cls||'');
+  d.style.width=dims.w+'px';d.style.height=dims.h+'px';d.style.position='relative';
+  return d;
+}
+function paginate(){
+  const host=$('#measure');host.innerHTML='';
+  const pg=pageShell();const inner=document.createElement('div');inner.className='in';inner.style.setProperty('--fs',fs+'px');pg.appendChild(inner);host.appendChild(pg);
+  const pages=[];let cur=[],chapter='',chapters=[];
+  const fits=()=>inner.scrollHeight<=inner.clientHeight+1;
+  const flush=()=>{if(cur.length){pages.push({html:cur.join(''),chap:chapter});cur=[];inner.innerHTML=''}};
+  const queue=BLOCKS.map(b=>({...b}));
+  while(queue.length){
+    const b=queue.shift();
+    if(b.k==='chap'){flush();chapter=b.t;chapters.push({t:(b.num?b.num+' · ':'')+b.t,key:b.num||b.t,page:pages.length})}
+    let h=html(b);
+    inner.insertAdjacentHTML('beforeend',h);
+    // manter títulos com o texto seguinte
+    if(['chap','h4','sub','epi'].includes(b.k)){
+      inner.insertAdjacentHTML('beforeend','<p class="probe">x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x</p>');
+      const ok=fits();inner.lastElementChild.remove();
+      if(ok){cur.push(h);continue}
+      inner.lastElementChild.remove();
+      if(cur.length){flush();queue.unshift(b);continue}
+      inner.insertAdjacentHTML('beforeend',h);cur.push(h);continue;
+    }
+    if(fits()){cur.push(h);continue}
+    inner.lastElementChild.remove();
+    if(b.k==='p'){
+      const words=b.t.split(' ');let lo=0,hi=words.length;
+      while(lo<hi){const mid=Math.ceil((lo+hi)/2);inner.insertAdjacentHTML('beforeend',html(b,words.slice(0,mid)));const ok=fits();inner.lastElementChild.remove();if(ok)lo=mid;else hi=mid-1}
+      if(lo>=3&&words.length-lo>=2){
+        cur.push(html(b,words.slice(0,lo)));flush();
+        queue.unshift({...b,t:words.slice(lo).join(' '),cont:true,first:false});continue;
+      }
+    }
+    if(cur.length){flush();queue.unshift(b);continue}
+    cur.push(h);flush(); // bloco maior que a página
+  }
+  flush();host.innerHTML='';
+  return {pages,chapters};
+}
+function buildBook(keepRatio){
+  dims=computeDims();
+  fs=Math.max(14,Math.min(19,Math.round(dims.w/25)))+fsAdj;
+  const {pages,chapters}=paginate();
+  const FRONT=4; // capa, guarda, folha de rosto, sumário
+  toc=chapters.map(c=>({t:c.t,key:c.key,idx:c.page+FRONT,num:c.page+1}));window.__pages=pages;
+  const stage=$('#stage');
+  if(pf){try{pf.destroy()}catch(e){}pf=null}
+  stage.innerHTML='';
+  const book=document.createElement('div');stage.appendChild(book);
+  const els=[];
+  const mk=(cls,inner,dens)=>{const d=pageShell(cls);if(dens)d.dataset.density='hard';d.innerHTML=inner;els.push(d);return d};
+  mk('cover',`<div class="ci"><div><div class="t1">VIDA ABREVIADA DE</div><div class="t2">Santa Liduína</div><div class="t3">Padroeira e modelo dos pobres doentes · com novena</div></div><div class="pic"><img src="retrato.jpg" alt=""></div><div class="t3">Pe. Guilherme Vaessen<br>edição de aniversário · Carolina · 2026</div></div>`,1);
+  mk('endp',`<div class="center"><div class="sc">Para Carolina</div><p>com todo o amor de</p><p><b>Luperce</b>, esposo</p><p>Dom João Batista · Vitor Negrão · Davi Negrão · Théo Negrão</p><p style="margin-top:1em;font-style:italic">1º de dezembro de 2026</p></div>`,1);
+  const ED=SRC==='integra'?'Texto integral da 5ª edição (1958), com a grafia atualizada.':'Texto revisto e atualizado em 2026 a partir da 5ª edição (1958).';
+  mk('',`<div class="center"><p style="letter-spacing:.2em;font-size:14px">VIDA ABREVIADA DE</p><div class="sc" style="font-size:clamp(34px,4vw,52px)">Santa Liduína</div><p>Padroeira e modelo dos pobres doentes<br>(com novena)</p><p style="margin-top:1.2em">pelo Pe. Guilherme Vaessen<br><span style="font-size:14px">Missionário da Congregação da Missão</span></p>${ORN.replace('<svg','<svg style="width:40%;margin:1.2em auto"')}<p style="font-size:14px;color:var(--muted)">${ED}<br>Nihil obstat e Imprimatur: Fortaleza, outubro de 1945.</p></div>`);
+  mk('',`<div class="in" style="--fs:${fs}px"><div class="chap"><span class="t">Sumário</span>${ORN}</div><ul class="toc">${toc.map((c,i)=>`<li data-i="${i}"><span>${esc(c.t)}</span><i></i><span>${c.num}</span></li>`).join('')}</ul></div>`);
+  pages.forEach((p,i)=>{
+    const idx=els.length;const side=idx%2?'l':'r';
+    mk(side,`<div class="rh">${side==='l'?'Vida abreviada de Santa Liduína':esc(p.chap)}</div><div class="in" style="--fs:${fs}px">${p.html}</div><div class="fo">${i+1}</div>`);
+  });
+  if(els.length%2===1)mk('endp',`<div class="center"><div class="sc">Santa Liduína,</div><p>prodígio de dores e milagre de paciência,</p><p>rogai por nós.</p></div>`);
+  mk('cover back',`<div class="ci"><div class="t2" style="font-size:clamp(28px,3.4vw,40px)">Feliz aniversário</div><div class="t3">“A roseira está florida.”</div>${ORN.replace('<svg','<svg style="width:40%"')}</div>`,1);
+  if(els.length%2===1)els.splice(els.length-1,0,(()=>{const d=pageShell('endp');d.innerHTML='';return d})());
+  els.forEach(e=>book.appendChild(e));
+  pf=new St.PageFlip(book,{width:dims.w,height:dims.h,size:'fixed',showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
+  pf.loadFromHTML(els);
+  const total=els.length;
+  const num=i=>{const n=els[i]&&els[i].querySelector('.fo');return n?n.textContent:''};
+  const show=()=>{const i=pf.getCurrentPageIndex();let a=num(i),b='';
+    if(pf.getOrientation&&pf.getOrientation()==='landscape'&&i>0){const j=i%2?i+1:i-1;b=num(j);if(b&&a&&+b<+a)[a,b]=[b,a]}
+    $('#pn').textContent=a&&b?'págs. '+a+'–'+b:(a||b)?'pág. '+(a||b):(i===0?'capa':(i>=total-2?'fim':'abertura'))};
+  pf.on('flip',show);
+  if(keepRatio)pf.turnToPage(Math.min(total-1,Math.round(keepRatio*(total-1))));
+  else if(pendingCh){const target=findCh(pendingCh,pendingQ);pendingCh=pendingQ=null;if(target!=null)pf.turnToPage(target)}
+  show();
+  // sumário
+  const sel=$('#toc');sel.innerHTML='<option value="">Sumário…</option>'+toc.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('');
+  book.querySelectorAll('.toc li').forEach(li=>li.addEventListener('click',e=>{e.stopPropagation();go(toc[+li.dataset.i].idx)}));
+  window.__total=total;
+}
+function go(i){if(!pf)return;pf.flip(i)}
+function findCh(key,q){
+  if(key==='@capa')return 2;
+  const c=toc.find(t=>t.key===key);if(!c)return null;
+  if(q){const ps=window.__pages||[];for(let i=c.idx-4;i<ps.length;i++){if(ps[i].chap!==ps[c.idx-4].chap)break;if(ps[i].html.toLowerCase().includes(q))return i+4}}
+  return c.idx;
+}
+function openCh(key,q){
+  const target=(location.hash==='#integra')?'integra':(SRC||'livro');
+  if(pf&&SRC===target&&(location.hash==='#'+target)){const i=findCh(key,q);if(i!=null)pf.turnToPage(i);window.scrollTo(0,0);return}
+  pendingCh=key;pendingQ=q||null;
+  if(location.hash==='#'+target){built=false;ensureBook(target)}else location.hash='#'+target;
+}
+async function ensureBook(src){
+  src=src||'livro';
+  if(built&&SRC===src&&pf){if(pendingCh){const i=findCh(pendingCh,pendingQ);pendingCh=pendingQ=null;if(i!=null)pf.turnToPage(i)}return}
+  built=true;SRC=src;
+  const it=src==='integra';
+  $('#ver').innerHTML=it?'Livro na íntegra<a href="#livro">ver versão atualizada</a>':'Versão atualizada<a href="#integra">ver na íntegra</a>';
+  $('#hint').textContent=(it?'Texto integral do Pe. Guilherme Vaessen (5ª ed., 1958), só com a grafia atualizada. ':'Texto revisto e atualizado a partir da 5ª edição (1958). ')+'Arraste o canto da página, toque nas bordas ou use as setas.';
+  $('#stage').innerHTML='<p class="wait">Preparando o livro…</p>';
+  try{
+    const file=it?'livro-integra.txt':'livro.txt';
+    const [txt]=await Promise.all([CACHE[file]||fetch(file).then(r=>r.text()),document.fonts.ready]);
+    CACHE[file]=txt;
+    BLOCKS=parse(txt);
+    if(!window.St){$('#stage').innerHTML='<p class="wait">Não foi possível carregar o efeito de folhear. Recarregue a página.</p>';return}
+    buildBook();
+  }catch(e){$('#stage').innerHTML='<p class="wait">Não foi possível abrir o livro agora. Recarregue a página.</p>';built=false}
+}
+$('#prev').addEventListener('click',()=>pf&&pf.flipPrev());
+$('#next').addEventListener('click',()=>pf&&pf.flipNext());
+$('#toc').addEventListener('change',e=>{const v=e.target.value;if(v!=='')go(toc[+v].idx);e.target.value=''});
+const ratio=()=>pf?pf.getCurrentPageIndex()/Math.max(1,(window.__total||2)-1):0;
+$('#fsm').addEventListener('click',()=>{if(fsAdj>-3){fsAdj--;buildBook(ratio())}});
+$('#fsp').addEventListener('click',()=>{if(fsAdj<4){fsAdj++;buildBook(ratio())}});
+addEventListener('keydown',e=>{if(!$('#v-livro').classList.contains('on')||!pf)return;if(e.key==='ArrowRight'){pf.flipNext();e.preventDefault()}if(e.key==='ArrowLeft'){pf.flipPrev();e.preventDefault()}});
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!pf||!$('#v-livro').classList.contains('on'))return;const d=computeDims();if(Math.abs(d.w-dims.w)/dims.w>.06||Math.abs(d.h-dims.h)/dims.h>.06)buildBook(ratio())},300)});
+ro.observe(document.body);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ch],[data-go],[data-to]');if(!a||a.closest('#stage'))return;
+  e.preventDefault();
+  if(a.dataset.ch){openCh(a.dataset.ch,a.dataset.q);return}
+  if(a.dataset.go&&a.dataset.go!=='fontes'){location.hash='#'+a.dataset.go;return}
+  pendingTo=a.dataset.to||'fontes';if(location.hash==='#vida')route();else location.hash='#vida';
+});
+document.querySelectorAll('.tl li[data-ch],.tl li[data-go]').forEach(li=>{li.classList.add('go');li.tabIndex=0;li.setAttribute('role','link');li.addEventListener('keydown',e=>{if(e.key==='Enter')li.click()})});
+route();
+}
+</script>
+</body>
+</html>
